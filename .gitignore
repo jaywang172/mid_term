@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE / OS
+.idea/
+.DS_Store
+
+# Local cache
+.rsna_cache/
+
+# Large datasets
+train_images/
+test_images/
+*.dcm
+
+# Generated outputs
+outputs/
+
+# Optional large artifacts
+*.pt
+*.pth
+*.ckpt
+
+# Keep presentation exports if needed; comment out if you want to track all binaries
+# *.pdf
+# *.pptx

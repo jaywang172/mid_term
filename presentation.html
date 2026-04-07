@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSNA 2024 Lumbar Spine Degenerative Classification - Presentation</title>
+    <style>
+        :root {
+            --primary-color: #003366; /* Academic Navy Blue */
+            --secondary-color: #4A4A4A;
+            --accent-color: #8C1515; /* Academic Crimson/Maroon */
+            --bg-color: #ffffff;
+            --box-bg: #f4f6f9;
+            --text-color: #2b2b2b;
+            --border-color: #d1d5da;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #555;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Slide Container */
+        .slide {
+            width: 1024px;
+            height: 576px; /* 16:9 Aspect Ratio */
+            background-color: var(--bg-color);
+            margin: 20px 0;
+            padding: 40px 60px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            page-break-after: always;
+            border-top: 8px solid var(--primary-color);
+        }
+
+        /* Print Settings */
+        @media print {
+            @page {
+                size: 1024px 576px;
+                margin: 0;
+            }
+            body {
+                background-color: white;
+            }
+            .slide {
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                page-break-inside: avoid;
+                border-top: 6px solid var(--primary-color);
+            }
+        }
+
+        /* Typography */
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 700;
+        }
+        
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+        }
+
+        ul {
+            margin-left: 25px;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 15px;
+        }
+        
+        li::marker {
+            color: var(--primary-color);
+        }
+
+        p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--box-bg);
+        }
+
+        /* Specific Page Layouts */
+        .title-slide {
+            justify-content: center;
+            text-align: center;
+            border-top: none;
+            border-left: 12px solid var(--primary-color);
+            background: linear-gradient(135deg, #ffffff 0%, #f4f6f9 100%);
+        }
+
+        .title-slide h1 {
+            border: none;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .title-slide h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+        
+        .title-slide .date-author {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            margin-top: 20px;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 15px;
+            right: 40px;
+            font-size: 1rem;
+            color: var(--secondary-color);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            width: calc(100% - 80px);
+            justify-content: space-between;
+        }
+
+        .content-box {
+            background-color: var(--box-bg);
+            padding: 25px 30px;
+            border-left: 5px solid var(--primary-color);
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .center-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Title -->
+    <div class="slide title-slide">
+        <h1>RSNA 2024 Lumbar Spine Degenerative Classification</h1>
+        <h2>Comprehensive Experimental Analysis &amp; Model Validation</h2>
+        <div class="date-author">
+            <p><strong>Course / Project Presentation</strong></p>
+            <p>Date: April 2, 2026</p>
+        </div>
+        <div class="footer">
+            <span>Kaggle Competition Report</span>
+            <span>1</span>
+        </div>
+    </div>
+
+    <!-- Slide 2: Clinical Objectives -->
+    <div class="slide">
+        <h1>1. Clinical Background &amp; Objectives</h1>
+        <div class="center-content">
+            <p><strong>Clinical Objective:</strong> Utilize deep learning to assist radiologists in evaluating the severity of lumbar spine degeneration via MRI scans.</p>
+            <div class="content-box">
+                <p style="margin-bottom: 5px;"><strong>Task Definition:</strong></p>
+                <ul>
+                    <li>Slice-level, <span class="highlight">3-class computer vision classification</span>.</li>
+                    <li>Classes: Normal/Mild, Moderate, Severe.</li>
+                </ul>
+            </div>
+            <p><strong>Optimization Target:</strong> Sample-weighted Multiclass Log Loss (Kaggle official) penalizing severe misclassifications.</p>
+        </div>
+        <div class="footer">
+            <span>Background &amp; Objectives</span>
+            <span>2</span>
+        </div>
+    </div>
+
+    <!-- Slide 3: Core Challenges -->
+    <div class="slide">
+        <h1>2. Core Technical Challenges</h1>
+        <div class="center-content">
+            <ul>
+                <li><strong>Extreme Class Imbalance:</strong> 
+                    <br>Normal/Mild cases overwhelmingly outnumber Severe cases, pushing models to predict the majority class.
+                </li>
+                <br style="display: block ; margin-gap: 10px;"/>
+                <li><strong>Risk of Patient-Level Data Leakage:</strong> 
+                    <br>Multiple slices exist for a single patient. Naive splitting guarantees that the same patient appears in both training and validation sets.
+                </li>
+                <br style="display: block ; margin-gap: 10px;"/>
+                <li><strong>MRI Sequence Variance:</strong> 
+                    <br>Three distinct MRI sequences (Sagittal T1, Axial T2, Sagittal T2/STIR) present completely different anatomical feature spaces.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Core Challenges</span>
+            <span>3</span>
+        </div>
+    </div>
+
+    <!-- Slide 4: Data Preprocessing (Tabular) -->
+    <div class="slide">
+        <h1>3. Data Pipeline: Tabular Processing</h1>
+        <div class="center-content">
+            <div class="content-box">
+                <p style="font-weight: bold; color: var(--primary-color); margin-bottom: 0px;">Objective: Construct a reliable database mapping for deep learning labels.</p>
+            </div>
+            <ul>
+                <li><strong>Wide-to-Long Formatting:</strong> 
+                    <br>Transformed Kaggle's condition-level wide tables into individual, standardized single-slice rows.
+                </li>
+                <li><strong>Inner Merge Alignment:</strong> 
+                    <br>Correlated coordinate records and sequence descriptions to validate exact DICOM paths.
+                </li>
+                <li><strong>Data Integrity Checking:</strong> 
+                    <br>Filtered out structurally missing DICOM files locally to ensure absolutely zero interruptions during training.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Tabular Processing</span>
+            <span>4</span>
+        </div>
+    </div>
+
+    <!-- Slide 5: Data Preprocessing (Image) -->
+    <div class="slide">
+        <h1>4. Data Pipeline: Image Processing</h1>
+        <div class="center-content">
+            <div class="content-box">
+                <p style="font-weight: bold; color: var(--primary-color); margin-bottom: 0;">Objective: Standardize medical scans for ImageNet-pretrained CNNs.</p>
+            </div>
+            <ul>
+                <li><strong>DICOM Parsing &amp; Scaling:</strong> 
+                    <br>Min-max normalized raw arrays to uint8 grayscale with an active memory disk cache.
+                </li>
+                <li><strong>Spatial Alignment:</strong> 
+                    <br>Resized all images to 224x224 and duplicated arrays into a 3-channel RGB configuration.
+                </li>
+                <li><strong>Strictly Conservative Augmentation:</strong> 
+                    <br>Applied minor randomized cropping, flipping, and ±7° rotation <i>strictly</i> to preserve sensitive spinal geometries.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Image Processing</span>
+            <span>5</span>
+        </div>
+    </div>
+
+    <!-- Slide 6: Validation Strategy -->
+    <div class="slide">
+        <h1>5. Validation Strategy &amp; Anti-Leakage</h1>
+        <div class="center-content">
+            <div class="content-box">
+                <p style="margin-bottom: 0;"><strong>Fundamental Principle:</strong> Images of the exact same patient (`study_id`) must NEVER appear simultaneously in training and validation sets.</p>
+            </div>
+            <ul>
+                <li><strong>Study-Level Group Split:</strong>
+                    <br>Partitioned data purely by grouping `study_id` instances (Train 80%, Val 20%) using a deterministic seed.
+                </li>
+                <br style="display: block; margin-top: 10px;"/>
+                <li><strong>Mitigating Imbalance (Sampling):</strong>
+                    <br>Invoked <span class="highlight">WeightedRandomSampler</span> to augment the batch-level frequency of underrepresented severe conditions.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Validation Strategy</span>
+            <span>6</span>
+        </div>
+    </div>
+
+    <!-- Slide 7: Experimental Architectures -->
+    <div class="slide">
+        <h1>6. Experimental Architecture Selection</h1>
+        <p>Adopted a highly systematic iteration matrix spanning <span class="highlight">24 distinct models</span>.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Independent MRI Sequence</th>
+                    <th>Evaluated Architectures (ImageNet Pre-trained)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>Sagittal T1</b> (~19.6k samples)</td>
+                    <td rowspan="3" style="font-family: monospace; font-size: 1.1rem; line-height: 1.78; padding-left: 32px;">
+                        1. ResNet-18<br>
+                        2. ResNet-34<br>
+                        3. ResNet-50<br>
+                        4. DenseNet-121<br>
+                        5. EfficientNet-B0<br>
+                        6. EfficientNet-V2-S<br>
+                        7. MobileNet-V3-Small<br>
+                        8. ConvNeXt-Tiny
+                    </td>
+                </tr>
+                <tr>
+                    <td><b>Axial T2</b> (~19.2k samples)</td>
+                </tr>
+                <tr>
+                    <td><b>Sagittal T2/STIR</b> (~9.7k samples)</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="footer">
+            <span>Model Selection</span>
+            <span>7</span>
+        </div>
+    </div>
+
+    <!-- Slide 8: Global Hyperparameters -->
+    <div class="slide">
+        <h1>7. Global Hyperparameter Settings</h1>
+        <div class="center-content">
+            <div class="content-box">
+                <p style="margin-bottom: 0;"><strong>Ensuring a Fair Baseline:</strong> Kept uniform hyperparameters across all 24 2D backbone experiments.</p>
+            </div>
+            <ul>
+                <li><strong>Optimizer:</strong> AdamW (Learning Rate: 1e-3, Weight Decay: 1e-4)</li>
+                <li><strong>Learning Rate Scheduler:</strong> CosineAnnealingLR (Min LR cap at 1e-7)</li>
+                <li><strong>Batch Size &amp; Epochs:</strong> Batch Size = 8, Max Epochs = 15</li>
+                <li><strong>Early Stopping:</strong> Monitored Val Weighted Log Loss (Patience = 4)</li>
+                <li><strong>Loss Function:</strong> Weighted Cross-Entropy Loss [Weights 1:2:4]</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Hyperparameters</span>
+            <span>8</span>
+        </div>
+    </div>
+
+    <!-- Slide 9: Benchmark Results -->
+    <div class="slide">
+        <h1>8. Benchmark Results: Best Models</h1>
+        <h2>Evaluation Metric: Validation Weighted Log Loss (Lower is Better)</h2>
+        <table style="margin-top: 30px;">
+            <thead>
+                <tr>
+                    <th>MRI Sequence</th>
+                    <th>Best Model</th>
+                    <th style="width: 15%;">Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: bold;">Axial T2</td>
+                    <td><strong>DenseNet-121</strong></td>
+                    <td class="highlight" style="text-align: center; font-size: 1.3em;">0.647</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Sagittal T2/STIR</td>
+                    <td><strong>MobileNet-V3-Small</strong></td>
+                    <td class="highlight" style="text-align: center; font-size: 1.3em;">0.672</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">Sagittal T1</td>
+                    <td><strong>EfficientNet-V2-S</strong></td>
+                    <td class="highlight" style="text-align: center; font-size: 1.3em;">0.928</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="content-box" style="margin-top: 30px;">
+            <p style="margin-bottom: 0;"><strong>Critical Observation:</strong> Axial T2 achieved significantly better scores, likely due to compatible structural views of discs and canals compared to Sagittal formats.</p>
+        </div>
+        <div class="footer">
+            <span>Benchmark Results</span>
+            <span>9</span>
+        </div>
+    </div>
+
+    <!-- Slide 10: 2.5D Preliminary Testing -->
+    <div class="slide">
+        <h1>9. Preliminary 2.5D Spatial Exploration</h1>
+        <div class="center-content">
+            <div class="content-box">
+                <p style="margin-bottom: 0;"><strong>Hypothesis:</strong> Single slices lack depth. Stacking contiguous adjacent slices provides critical spatial context.</p>
+            </div>
+            <ul>
+                <li><strong>Methodology:</strong> Merged `N-1`, `N`, and `N+1` adjacent slices to form a 3-channel input tensor (replacing RGB).</li>
+                <li><strong>Architecture:</strong> Base ResNet-18 trained for 10 Epochs.</li>
+            </ul>
+            <p style="margin-top: 20px; font-weight: bold;">Initial Validation Log Loss Results:</p>
+            <ul class="highlight" style="list-style: none;">
+                <li>→ Axial T2: ~0.645</li>
+                <li>→ Sagittal T2/STIR: ~0.601</li>
+            </ul>
+            <p style="margin-top: 20px; color: var(--secondary-color) !important;"><i>Conclusion: Introducing 2.5D spatial depth demonstrates immediate potential.</i></p>
+        </div>
+        <div class="footer">
+            <span>2.5D Exploration</span>
+            <span>10</span>
+        </div>
+    </div>
+
+    <!-- Slide 11: Discussion 1 -->
+    <div class="slide">
+        <h1>10. Discussion: ISOLATION &amp; ADAPTABILITY</h1>
+        <div class="center-content" style="gap: 25px;">
+            <ul>
+                <li><span class="highlight">Sequence Isolation Imperative:</span> 
+                    <br>The stark physical contrast between T1 and T2 sequences dictates that a universal CNN weight approach is highly suboptimal. Training dedicated sequences circumvents domain shifts.
+                </li>
+                <li><span class="highlight">Architectural Adaptability:</span>
+                    <br>Densely connected networks (DenseNet) and efficiently scaled ones (EfficientNet) proved highly resilient precisely for medium-scale medical datasets.
+                </li>
+                <li><span class="highlight">Modern Framework Limitations:</span>
+                    <br>Default configurations on modern giants (e.g., ConvNeXt) severely underperformed, underscoring the risk of applying large networks to niche data without fine-tuning.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Discussion Part 1</span>
+            <span>11</span>
+        </div>
+    </div>
+
+    <!-- Slide 12: Discussion 2 -->
+    <div class="slide">
+        <h1>11. Discussion: CONVERGENCE ANOMALIES</h1>
+        <div class="center-content">
+            <p style="font-weight: bold;">Analysis of Network Failures in Difficult Sequences</p>
+            <div class="content-box">
+                <p style="margin-bottom: 0;">In highly challenging sequences such as <strong>Sagittal T1</strong>, certain deeper architectures (like <strong>ResNet-34</strong>) exhibited massive convergence anomalies.</p>
+            </div>
+            <ul>
+                <li><strong>Observation:</strong> Loss values decoupled from accuracy, indicating the model had fallen into an optimization trap.</li>
+                <li><strong>Symptom:</strong> The networks suffered from "Minority-class Ignorance"-blindly predicting the Normal majority class to achieve a superficial lower base loss but failing the weighted metric.</li>
+                <li><strong>Cure:</strong> Future iterations must use dynamic, sequence-specific learning rate scaling and confusion matrix monitoring instead of global parameters.</li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Discussion Part 2</span>
+            <span>12</span>
+        </div>
+    </div>
+
+    <!-- Slide 13: Current Limitations -->
+    <div class="slide">
+        <h1>12. Current Experimental Limitations</h1>
+        <div class="center-content">
+            <ul>
+                <li><span class="highlight">Metric Divergence:</span> 
+                    <br>Our local Single-Slice Weighted Log Loss does not fully encapsulate the official Kaggle `any_severe` multi-level aggregate evaluation format.
+                </li>
+                <br>
+                <li><span class="highlight">Homogeneous Hyperparameters:</span> 
+                    <br>Applying a global Learning Rate to widely varying network depths restricts the peak architectural potentials of individual backbones.
+                </li>
+                <br>
+                <li><span class="highlight">Early 2.5D Phase:</span> 
+                    <br>The 2.5D multi-slice methodology has yet to undergo full systematic sweeps across the more robust backbones like DenseNet.
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Limitations</span>
+            <span>13</span>
+        </div>
+    </div>
+
+    <!-- Slide 14: Future Work & Conclusion -->
+    <div class="slide">
+        <h1>13. Future Work &amp; Next Steps</h1>
+        <div class="center-content">
+            <div class="content-box" style="margin-bottom: 0px;">
+                <p style="font-weight: bold; color: var(--primary-color); margin-bottom: 0;">Towards a Competition-Ready Inference Engine</p>
+            </div>
+            <ul style="margin-top: 20px;">
+                <li><strong>Inference Pipeline Integration:</strong> 
+                    <br>Construct a comprehensive script to compile all per-sequence predictions aligned precisely with official `row_id` submission constraints.
+                </li>
+                <li><strong>Volumetric Method Upgrades:</strong> 
+                    <br>Scale directly into full 3D CNNs (e.g. MedicalNet) or implement sequence-level Vision Transformers.
+                </li>
+                <li><strong>Algorithmic Ensembling:</strong> 
+                    <br>Logit-averaging or stacking derived from our highest contrasting architectures (DenseNet + EfficientNet).
+                </li>
+            </ul>
+        </div>
+        <div class="footer">
+            <span>Future Work</span>
+            <span>14</span>
+        </div>
+    </div>
+
+    <!-- Slide 15: Conclusion -->
+    <div class="slide title-slide">
+        <h1 style="border: none;">Thank you for listening!</h1>
+        <div class="date-author">
+            <p>Q&amp;A Session</p>
+        </div>
+    </div>
+
+</body>
+</html>
